@@ -13,4 +13,4 @@ spring:
   jpa:
     database-platform: org.hibernate.dialect.H2Dialect
     hibernate:
-      ddl-auto: create-drop    # ? Tabellen automatisch erstellen (für Entwicklung)
+      ddl-auto: update    # ? Tabellen automatisch erstellen (fï¿½r Entwicklung)

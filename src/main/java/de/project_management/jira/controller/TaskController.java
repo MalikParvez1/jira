@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
-import java.util.Optional;
 
 @RestController
 @RequestMapping("/task/api/v1/tasks")
@@ -33,14 +32,7 @@ public class TaskController {
 
     @DeleteMapping("/{id}")
     public ResponseEntity<TaskDTO> deleteTaskById(@PathVariable Long id) {
-        TaskDTO taskDTO = taskService.getTaskById(id);
-
-        if (taskDTO == null) {
-            ResponseEntity.notFound().build();
-        }
-
         taskService.deleteTaskById(id);
-
-        return ResponseEntity.ok().build();
+        return ResponseEntity.noContent().build();
     }
 }
